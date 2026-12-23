@@ -14,24 +14,23 @@ const pathname = Astro.url.pathname;
     </a>
     <StatsBar client:load />
   </div>
-  <div class="flex items-center gap-1">
+  <div class="flex items-center min-[375px]:gap-1">
     {
       [
         { href: '/', label: 'Live Gas' },
         { href: '/estimates', label: 'Estimates' },
-        { href: '/transaction-builder', label: 'Custom', hideOnMobile: true },
+        { href: '/transaction-builder', label: 'Custom' },
         { href: '/history', label: 'History' },
-      ].map(({ href, label, hideOnMobile }) => {
+      ].map(({ href, label }) => {
         const isActive = pathname === href;
         return (
           <a
             href={href}
             class:list={[
-              'rounded-lg px-3 py-1.5 text-sm font-medium transition-all',
+              'whitespace-nowrap rounded-lg px-1.5 py-1.5 text-sm font-medium transition-all min-[375px]:px-3',
               isActive
                 ? 'bg-surface-overlay text-text-primary'
                 : 'text-text-secondary hover:bg-surface-raised hover:text-text-primary',
-              hideOnMobile && 'hide-mobile',
             ]}
           >
             {label}

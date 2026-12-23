@@ -120,9 +120,3 @@
     -moz-appearance: textfield;
   }
 }
-
-@layer utilities {
-  .hide-mobile {
-    @apply hidden sm:inline-flex;
-  }
-}
